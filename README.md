@@ -27,14 +27,25 @@
 10. Abra o relatório de mutação em `reports/mutation`
 11. Instale os navegadores do Playwright
     ```shell
-    yarn playwright install
+    npm exec playwright install
     ```
 12. Execute os testes end-to-end com o Playwright
     ```shell
-    yarn run e2e
+    npm run e2e
     ```
-13. Execute a aplicação com `yarn start`
+13. Execute a aplicação com `npm start`
 14. Acesse a aplicação publicada [neste link](https://pgats-ci-example.netlify.app)
+
+## GitLab CI
+
+Este repositório inclui um pipeline GitLab CI em `.gitlab-ci.yml` com os seguintes estágios:
+
+- `lint` — validação via `npm run lint`
+- `test` — execução de testes unitários com `npm test`
+- `e2e` — execução de testes end-to-end com `npm run e2e`
+- `mutation` — execução manual de testes de mutação com `npm run test:mutation`
+
+Para ativar, basta adicionar o repositório ao GitLab e o pipeline será executado automaticamente a cada push no branch padrão.
 
 ---
 
